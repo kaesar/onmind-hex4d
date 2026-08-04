@@ -1,0 +1,13 @@
+Django>=5.0,<5.2
+django-bolt>=0.9,<0.10
+django-storages>=1.14,<1.15
+python-decouple>=3.8,<3.9
+aioboto3>=13.0,<16
+aiokafka>=0.11,<0.13
+aio-pika>=9.4,<10
+redis>=5.0,<6
+aiosmtplib>=3.0,<4
+grpcio>=1.64,<2
+protobuf>=4.25,<6
+quickjs>=1.19,<2
+graphql-core>=3.2,<4

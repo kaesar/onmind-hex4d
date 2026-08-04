@@ -251,7 +251,7 @@ python -m ruff check .
 | `DELETE` | `/api/v1/roles/{id}` | Eliminar role por ID | - | `{data: null}` |
 | `GET`  | `/api/v1/roles/search?name={pattern}` | Buscar roles por patrón de nombre | - | `{data: [RoleResponse]}` |
 | `GET`  | `/api/v1/roles/count` | Contar roles | - | `{data: {count: n}}` |
-| `POST` | `/api/v1/scripts/execute` | Ejecutar archivo `.js` whitelisteado (QuickJS) | `{ "script": "hello.js" }` | `{data: ScriptResultResponse}` |
+| `POST` | `/api/v1/script/execute` | Ejecutar archivo `.js` whitelisteado (QuickJS) | `{ "script": "hello.js" }` | `{data: ScriptResultResponse}` |
 | `GET`  | `/api/v1/store/items?bucket={name}` | Listar objetos de un bucket S3 | - | `{data: [StoreItemResponse]}` |
 | `POST` | `/api/v1/notifications/email` | Enviar email | `SendEmailRequest` | `{data: {sent: true}}` |
 
@@ -308,7 +308,7 @@ curl "http://localhost:8000/api/v1/roles/search?name=SEN"
 
 #### Ejecutar Script JavaScript (archivo whitelisteado)
 
-Ruta: `POST /api/v1/scripts/execute`
+Ruta: `POST /api/v1/script/execute`
 Body: `{ "script": "<nombre-archivo.js>" }` → `{ script, output, error }`
 
 Solo se ejecutan archivos listados en `HEX4D["scripts"]["allowed"]` (settings) y
@@ -769,7 +769,7 @@ acceso a archivos, sockets ni objetos del host.
 ### Uso
 
 ```bash
-curl -X POST http://localhost:8000/api/v1/scripts/execute \
+curl -X POST http://localhost:8000/api/v1/script/execute \
   -H "Content-Type: application/json" \
   -d '{"script":"hello.js"}'
 ```

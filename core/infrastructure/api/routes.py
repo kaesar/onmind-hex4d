@@ -124,7 +124,7 @@ async def role_count() -> dict:
 
 # ---- Scripts --------------------------------------------------------------
 
-@api.post("/api/v1/scripts/execute")
+@api.post("/api/v1/script/execute")
 async def execute_script(payload: ExecuteScriptRequest) -> dict:
     try:
         result = await get_container().execute_script_port().execute_script(payload.script)

@@ -101,7 +101,7 @@ python manage.py runbolt --dev  # http://localhost:8000 (or --port 8765)
 | `DELETE` | `/api/v1/roles/{id}` | SQL |
 | `GET` | `/api/v1/roles/search?name=` | SQL |
 | `GET` | `/api/v1/roles/count` | SQL |
-| `POST` | `/api/v1/scripts/execute` | QuickJS |
+| `POST` | `/api/v1/script/execute` | QuickJS |
 | `GET` | `/api/v1/store/items?bucket=` | S3 |
 | `POST` | `/api/v1/notifications/email` | SMTP |
 | `POST` | `/graphql` | GraphQL (XDB ABC) |
@@ -111,7 +111,7 @@ python manage.py runbolt --dev  # http://localhost:8000 (or --port 8765)
 curl -X POST http://localhost:8000/api/v1/roles \
   -H "Content-Type: application/json" -d '{"name":"DEVELOPER"}'
 
-curl -X POST http://localhost:8000/api/v1/scripts/execute \
+curl -X POST http://localhost:8000/api/v1/script/execute \
   -H "Content-Type: application/json" -d '{"script":"hello.js"}'
 
 # GraphQL over /abc (XDB)

@@ -54,10 +54,10 @@ class TestRoles:
 
 class TestScripts:
     def test_execute_allowed_script(self, client: TestClient) -> None:
-        response = client.post("/api/v1/scripts/execute", json={"script": "hello.js"})
+        response = client.post("/api/v1/script/execute", json={"script": "hello.js"})
         assert response.status_code == 200
         assert "Hello from QuickJS" in response.json()["data"]["output"]
 
     def test_unknown_script_forbidden(self, client: TestClient) -> None:
-        response = client.post("/api/v1/scripts/execute", json={"script": "evil.js"})
+        response = client.post("/api/v1/script/execute", json={"script": "evil.js"})
         assert response.status_code == 403
